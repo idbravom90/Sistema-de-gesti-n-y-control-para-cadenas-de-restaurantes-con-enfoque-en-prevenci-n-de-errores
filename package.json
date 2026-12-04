@@ -1,0 +1,35 @@
+{
+  "name": "sistema-de-gesti-n-y-control-para-cadenas-de-restaurantes-con-enfoque-en-prevenci-n-de-errores",
+  "version": "1.0.0",
+  "description": "Sistema de gestión y control operativo para cadenas de restaurantes enfocado en la prevención de errores de inventario, comandas y cierres de caja",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+"scripts": {
+    "start": "node src/presentation/server.js",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/idbravom90/Sistema-de-gesti-n-y-control-para-cadenas-de-restaurantes-con-enfoque-en-prevenci-n-de-errores.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/idbravom90/Sistema-de-gesti-n-y-control-para-cadenas-de-restaurantes-con-enfoque-en-prevenci-n-de-errores/issues"
+  },
+  "homepage": "https://github.com/idbravom90/Sistema-de-gesti-n-y-control-para-cadenas-de-restaurantes-con-enfoque-en-prevenci-n-de-errores#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
