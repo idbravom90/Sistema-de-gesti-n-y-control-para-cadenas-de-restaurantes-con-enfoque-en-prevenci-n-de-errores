@@ -275,9 +275,15 @@ paths:
                 - nombre: Arroz con pollo
                   cantidad: 2
                   precio: 4.5
+                  insumos:
+                    - insumoId: 67521a9b8f12c3001c8e4a10
+                      cantidadPorUnidad: 0.2
                 - nombre: Jugo natural
                   cantidad: 2
                   precio: 1.5
+                  insumos:
+                    - insumoId: 67521a9b8f12c3001c8e4a11
+                      cantidadPorUnidad: 0.25
       responses:
         '201':
           description: Comanda creada exitosamente
@@ -287,6 +293,14 @@ paths:
                 $ref: '#/components/schemas/Comanda'
         '400':
           $ref: '#/components/responses/ErrorValidacion'
+        '409':
+          description: Stock insuficiente para registrar la comanda
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Stock insuficiente para registrar la comanda
         '500':
           $ref: '#/components/responses/ErrorServidor'
 
@@ -325,6 +339,9 @@ paths:
                 - nombre: Arroz con pollo
                   cantidad: 2
                   precio: 4.5
+                  insumos:
+                    - insumoId: 67521a9b8f12c3001c8e4a10
+                      cantidadPorUnidad: 0.2
       responses:
         '200':
           description: Comanda actualizada
