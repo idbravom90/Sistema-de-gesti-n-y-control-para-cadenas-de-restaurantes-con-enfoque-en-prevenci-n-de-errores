@@ -31,6 +31,15 @@ async function listarMesas() {
   return await repo.listar();
 }
 
+async function obtenerMesa(id) {
+  const mesa = await repo.buscarPorId(id);
+  if (!mesa) {
+    throw errorHttp(404, 'Mesa no encontrada');
+  }
+
+  return mesa;
+}
+
 async function actualizarMesa(id, datos) {
   const errores = validarMesa(datos);
   if (errores.length > 0) {
@@ -65,4 +74,4 @@ async function eliminarMesa(id) {
   return eliminada;
 }
 
-module.exports = { crearMesa, listarMesas, actualizarMesa, eliminarMesa };
+module.exports = { crearMesa, listarMesas, obtenerMesa, actualizarMesa, eliminarMesa };

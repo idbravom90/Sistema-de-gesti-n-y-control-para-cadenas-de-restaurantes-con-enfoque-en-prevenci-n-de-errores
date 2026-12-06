@@ -24,5 +24,16 @@ Inicia la aplicación ejecutando `npm start` en la terminal.
 ## Pruebas automatizadas
 Ejecuta la suite de pruebas con Vitest mediante `npm test`.
 
+GitHub Actions ejecuta la misma suite automáticamente con cada `push` y cada solicitud de cambios.
+
 ## Documentación de la API
-El contrato OpenAPI se encuentra en `docs/openapi.yaml` y el historial de incrementos en `docs/bitacora.md`.
+El contrato OpenAPI se encuentra en `docs/openapi.yaml`, el historial de incrementos en `docs/bitacora.md` y la evidencia arquitectónica en `docs/arquitectura.md`.
+
+## Flujos protegidos
+- Los insumos manejan `stock` y `stockMinimo` para identificar existencias bajas.
+- Cada comanda debe referenciar una mesa existente.
+- El total de la comanda se calcula en el servidor a partir de sus ítems.
+- Los estados de una comanda avanzan en el orden `pendiente`, `en_preparacion`, `entregada` y `pagada`.
+- La API valida identificadores, JSON malformado y rutas inexistentes con respuestas claras.
+- Cada plato de una comanda declara los insumos y cantidades que consume; la API reserva existencias o rechaza la venta cuando el stock es insuficiente.
+- Los cierres diarios se almacenan localmente y pueden sincronizarse con `SERVIDOR_CENTRAL_URL`; los fallos de red conservan el cierre para reintento.

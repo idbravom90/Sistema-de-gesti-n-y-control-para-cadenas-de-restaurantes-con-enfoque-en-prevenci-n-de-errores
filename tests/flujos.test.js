@@ -1,80 +1,39 @@
 import { describe, it, expect } from 'vitest';
+import request from 'supertest';
+import app from '../src/presentation/app';
+import insumo from '../src/domain/insumo';
+import mesa from '../src/domain/mesa';
+import comanda from '../src/domain/comanda';
 
-function crearRepoEnMemoria() {
-  const items = [];
-  let contador = 1;
+const { validarInsumo, stockBajo } = insumo;
+const { validarMesa } = mesa;
+const { validarComanda, calcularTotal, calcularConsumoInsumos, validarTransicionEstado } = comanda;
 
-  return {
-    async crear(data) {
-      const doc = { _id: String(contador++), ...data };
-      items.push(doc);
-      return doc;
-    },
-    async listar() {
-      return [...items];
-    },
-    async actualizar(id, data) {
-      const idx = items.findIndex((item) => item._id === id);
-      if (idx === -1) return null;
-      items[idx] = { ...items[idx], ...data };
-      return items[idx];
-    },
-    async eliminar(id) {
-      const idx = items.findIndex((item) => item._id === id);
-      if (idx === -1) return null;
-      const [eliminado] = items.splice(idx, 1);
-      return eliminado;
-    }
-  };
-}
+describe('Reglas de dominio', () => {
+  it('rechaza un insumo con stock negativo', () => {
+    const errores = validarInsumo({ nombre: 'Arroz', unidad: 'kg', stock: -1, stockMinimo: 2 });
 
-function calcularTotalComanda(items) {
-  if (!Array.isArray(items) || items.length === 0) {
-    throw new Error('La comanda debe tener al menos un ítem');
-  }
-
-  return items.reduce((acc, item) => {
-    if (!item.nombre || item.cantidad <= 0 || item.precio < 0) {
-      throw new Error('Ítem de comanda inválido');
-    }
-    return acc + item.cantidad * item.precio;
-  }, 0);
-}
-
-describe('Flujos del sistema de restaurante', () => {
-  it('Insumos: crea y lista un insumo válido', async () => {
-    const repo = crearRepoEnMemoria();
-    const insumo = await repo.crear({ nombre: 'Arroz', unidad: 'kg', stock: 20 });
-    const lista = await repo.listar();
-
-    expect(insumo._id).toBeDefined();
-    expect(lista).toHaveLength(1);
+    expect(errores).toContain('El stock debe ser un número mayor o igual a 0');
   });
 
-  it('Insumos: rechaza stock negativo', () => {
-    const stock = -5;
-    expect(() => {
-      if (stock < 0) throw new Error('Stock no puede ser negativo');
-    }).toThrow('Stock no puede ser negativo');
+  it('rechaza un stock mínimo negativo', () => {
+    const errores = validarInsumo({ nombre: 'Arroz', unidad: 'kg', stock: 10, stockMinimo: -1 });
+
+    expect(errores).toContain('El stock mínimo debe ser un número mayor o igual a 0');
   });
 
-  it('Mesas: crea y actualiza estado de mesa', async () => {
-    const repo = crearRepoEnMemoria();
-    const mesa = await repo.crear({ numero: 1, capacidad: 4, estado: 'libre' });
-    const actualizada = await repo.actualizar(mesa._id, { estado: 'ocupada' });
-
-    expect(actualizada.estado).toBe('ocupada');
+  it('identifica un insumo con stock bajo', () => {
+    expect(stockBajo({ stock: 3, stockMinimo: 3 })).toBe(true);
   });
 
-  it('Mesas: devuelve null al actualizar un ID inexistente', async () => {
-    const repo = crearRepoEnMemoria();
-    const res = await repo.actualizar('999', { estado: 'ocupada' });
+  it('rechaza una mesa sin capacidad válida', () => {
+    const errores = validarMesa({ numero: 1, capacidad: 0 });
 
-    expect(res).toBeNull();
+    expect(errores).toContain('La capacidad debe ser mayor a 0');
   });
 
-  it('Comandas: calcula el total correctamente', () => {
-    const total = calcularTotalComanda([
+  it('calcula el total de una comanda real', () => {
+    const total = calcularTotal([
       { nombre: 'Encebollado', cantidad: 2, precio: 4.5 },
       { nombre: 'Jugo', cantidad: 1, precio: 1.5 }
     ]);
@@ -82,7 +41,55 @@ describe('Flujos del sistema de restaurante', () => {
     expect(total).toBe(10.5);
   });
 
-  it('Comandas: falla si no lleva ítems', () => {
-    expect(() => calcularTotalComanda([])).toThrow('La comanda debe tener al menos un ítem');
+  it('acumula correctamente el consumo de insumos de una comanda', () => {
+    const consumo = calcularConsumoInsumos([
+      { cantidad: 2, insumos: [{ insumoId: 'arroz', cantidadPorUnidad: 0.2 }] },
+      { cantidad: 1, insumos: [{ insumoId: 'arroz', cantidadPorUnidad: 0.1 }] }
+    ]);
+
+    expect(consumo).toEqual([{ insumoId: 'arroz', cantidad: 0.5 }]);
+  });
+
+  it('rechaza una comanda sin ítems', () => {
+    const errores = validarComanda({ mesa: 1, items: [] });
+
+    expect(errores).toContain('Debes enviar al menos un ítem en la comanda');
+  });
+
+  it('impide retroceder el estado de una comanda', () => {
+    expect(validarTransicionEstado('entregada', 'pendiente')).toBe('No se puede cambiar una comanda de entregada a pendiente');
+  });
+});
+
+describe('API HTTP', () => {
+  it('responde en el punto de salud', async () => {
+    const respuesta = await request(app).get('/health');
+
+    expect(respuesta.status).toBe(200);
+    expect(respuesta.body).toEqual({ status: 'ok', message: 'Servidor operativo' });
+  });
+
+  it('rechaza IDs inválidos antes de consultar la base de datos', async () => {
+    const respuesta = await request(app).get('/api/mesas/id-invalido');
+
+    expect(respuesta.status).toBe(400);
+    expect(respuesta.body).toEqual({ error: 'ID no válido' });
+  });
+
+  it('responde 404 para una ruta inexistente', async () => {
+    const respuesta = await request(app).get('/api/inexistente');
+
+    expect(respuesta.status).toBe(404);
+    expect(respuesta.body).toEqual({ error: 'Ruta no encontrada' });
+  });
+
+  it('rechaza JSON malformado', async () => {
+    const respuesta = await request(app)
+      .post('/api/insumos')
+      .set('Content-Type', 'application/json')
+      .send('{');
+
+    expect(respuesta.status).toBe(400);
+    expect(respuesta.body).toEqual({ error: 'El cuerpo de la solicitud no contiene JSON válido' });
   });
 });

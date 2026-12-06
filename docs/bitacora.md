@@ -23,3 +23,17 @@
 - **Pruebas ejecutadas:** `npm test` (`vitest run`) sobre `tests/flujos.test.js` (casos exitosos y de error para insumos, mesas y comandas).
 - **Resultado:** 6/6 pruebas automatizadas aprobadas (`Test Files 1 passed`, `Tests 6 passed`).
 - **Pendientes:** Verificar `README.md` y `docs/openapi.yaml`, hacer `git push` sin datos sensibles y registrar enlace, rama y commit en Moodle.
+
+## Incremento 4 — Integridad de datos y trazabilidad arquitectónica
+- **Fecha:** 2026-12-05
+- **Flujo / driver atendido:** Prevención de errores en comandas e inventario, consistencia del contrato API y documentación de drivers de arquitectura.
+- **Archivos modificados:** Módulos de dominio, aplicación, persistencia y presentación de insumos, mesas y comandas; `docs/openapi.yaml`, `docs/arquitectura.md`, `README.md`, `tests/flujos.test.js` y `.github/workflows/pruebas.yml`.
+- **Resultado:** Se incorporó stock mínimo, consultas individuales, validación de mesa existente para comandas, transiciones controladas de estado, manejo HTTP reutilizable, pruebas sobre código real e integración continua.
+- **Pendientes:** Instalar dependencias y ejecutar la suite; incorporar movimientos de inventario por receta, cierre de caja, autenticación y automatización CI.
+
+## Incremento 5 — Control de stock y contingencia de cierres
+- **Fecha:** 2026-12-05
+- **Flujo / driver atendido:** Integridad de inventario, prevención de sobreventa y disponibilidad ante desconexión de red.
+- **Cambios realizados:** Cada ítem de comanda declara su receta de insumos. El sistema acumula el consumo, reserva stock con condición suficiente y rechaza la comanda con HTTP 409 si no existe disponibilidad. Después del registro, no permite cambiar la receta de consumo. Se agregó cierre diario local y sincronización al servidor central con estados `pendiente`, `sincronizado` y `error`.
+- **Pruebas ejecutadas:** Validación de receta y acumulación de consumo mediante Vitest.
+- **Pendientes:** Pruebas de integración con MongoDB para concurrencia real, autenticación de usuarios y un servidor central desplegado.

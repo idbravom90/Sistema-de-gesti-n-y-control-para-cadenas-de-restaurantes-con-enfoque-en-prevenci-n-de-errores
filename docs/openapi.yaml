@@ -84,6 +84,22 @@ paths:
   /api/insumos/{id}:
     parameters:
       - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Insumos]
+      summary: Obtener un insumo por ID
+      responses:
+        '200':
+          description: Insumo encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Insumo'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorServidor'
     put:
       tags: [Insumos]
       summary: Actualizar un insumo existente
@@ -168,6 +184,22 @@ paths:
   /api/mesas/{id}:
     parameters:
       - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Mesas]
+      summary: Obtener una mesa por ID
+      responses:
+        '200':
+          description: Mesa encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mesa'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorServidor'
     put:
       tags: [Mesas]
       summary: Actualizar datos o estado de una mesa
@@ -261,6 +293,22 @@ paths:
   /api/comandas/{id}:
     parameters:
       - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Comandas]
+      summary: Obtener una comanda por ID
+      responses:
+        '200':
+          description: Comanda encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comanda'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorServidor'
     put:
       tags: [Comandas]
       summary: Actualizar ítems o estado de una comanda
@@ -308,6 +356,40 @@ paths:
           $ref: '#/components/responses/NoEncontrado'
         '500':
           $ref: '#/components/responses/ErrorServidor'
+
+  /api/cierres:
+    post:
+      tags: [Sistema]
+      summary: Crear el cierre diario con las comandas pagadas
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fecha:
+                  type: string
+                  format: date
+      responses:
+        '201':
+          description: Cierre creado y pendiente de sincronización
+        '500':
+          $ref: '#/components/responses/ErrorServidor'
+
+  /api/cierres/{id}/sincronizar:
+    post:
+      tags: [Sistema]
+      summary: Reintentar el envío de un cierre al servidor central
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: Cierre sincronizado
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '503':
+          description: La red o el servidor central no están disponibles; el cierre queda pendiente
 
 components:
   parameters:
@@ -417,7 +499,7 @@ components:
 
     ItemComanda:
       type: object
-      required: [nombre, cantidad, precio]
+      required: [nombre, cantidad, precio, insumos]
       properties:
         nombre:
           type: string
@@ -430,6 +512,22 @@ components:
           type: number
           minimum: 0
           example: 4.5
+        insumos:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [insumoId, cantidadPorUnidad]
+            properties:
+              insumoId:
+                type: string
+                description: Identificador del insumo que consume el plato
+                example: 67521a9b8f12c3001c8e4a10
+              cantidadPorUnidad:
+                type: number
+                minimum: 0.0001
+                description: Cantidad de insumo requerida por unidad del plato
+                example: 0.2
 
     ComandaInput:
       type: object

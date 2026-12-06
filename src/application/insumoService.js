@@ -16,12 +16,22 @@ async function crearInsumo(datos) {
   return await repo.crear({
     nombre: datos.nombre.trim(),
     stock: datos.stock,
+    stockMinimo: datos.stockMinimo ?? 0,
     unidad: datos.unidad.trim()
   });
 }
 
 async function listarInsumos() {
   return await repo.listar();
+}
+
+async function obtenerInsumo(id) {
+  const insumo = await repo.buscarPorId(id);
+  if (!insumo) {
+    throw errorHttp(404, 'Insumo no encontrado');
+  }
+
+  return insumo;
 }
 
 async function actualizarInsumo(id, datos) {
@@ -33,6 +43,7 @@ async function actualizarInsumo(id, datos) {
   const actualizado = await repo.actualizar(id, {
     nombre: datos.nombre.trim(),
     stock: datos.stock,
+    stockMinimo: datos.stockMinimo ?? 0,
     unidad: datos.unidad.trim()
   });
 
@@ -51,4 +62,4 @@ async function eliminarInsumo(id) {
   return eliminado;
 }
 
-module.exports = { crearInsumo, listarInsumos, actualizarInsumo, eliminarInsumo };
+module.exports = { crearInsumo, listarInsumos, obtenerInsumo, actualizarInsumo, eliminarInsumo };

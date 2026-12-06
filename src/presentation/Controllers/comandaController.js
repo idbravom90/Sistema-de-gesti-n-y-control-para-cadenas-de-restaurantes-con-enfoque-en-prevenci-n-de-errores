@@ -18,6 +18,15 @@ async function listar(req, res) {
   }
 }
 
+async function obtener(req, res) {
+  try {
+    const comanda = await service.obtenerComanda(req.params.id);
+    res.json(comanda);
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message });
+  }
+}
+
 async function actualizar(req, res) {
   try {
     const comanda = await service.actualizarComanda(req.params.id, req.body);
@@ -36,4 +45,4 @@ async function eliminar(req, res) {
   }
 }
 
-module.exports = { crear, listar, actualizar, eliminar };
+module.exports = { crear, listar, obtener, actualizar, eliminar };

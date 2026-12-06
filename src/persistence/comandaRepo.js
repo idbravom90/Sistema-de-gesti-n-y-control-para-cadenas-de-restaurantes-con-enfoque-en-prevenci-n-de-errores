@@ -4,7 +4,14 @@ const itemSchema = new mongoose.Schema(
   {
     nombre: { type: String, required: true, trim: true },
     cantidad: { type: Number, required: true, min: 1 },
-    precio: { type: Number, required: true, min: 0 }
+    precio: { type: Number, required: true, min: 0 },
+    insumos: {
+      type: [{
+        insumoId: { type: mongoose.Schema.Types.ObjectId, required: true },
+        cantidadPorUnidad: { type: Number, required: true, min: 0.0001 }
+      }],
+      required: true
+    }
   },
   { _id: false }
 );
@@ -33,6 +40,10 @@ async function listar() {
   return await Comanda.find().sort({ createdAt: -1 });
 }
 
+async function buscarPorId(id) {
+  return await Comanda.findById(id);
+}
+
 async function actualizar(id, datos) {
   return await Comanda.findByIdAndUpdate(id, datos, { new: true, runValidators: true });
 }
@@ -41,4 +52,4 @@ async function eliminar(id) {
   return await Comanda.findByIdAndDelete(id);
 }
 
-module.exports = { crear, listar, actualizar, eliminar };
+module.exports = { crear, listar, buscarPorId, actualizar, eliminar };
