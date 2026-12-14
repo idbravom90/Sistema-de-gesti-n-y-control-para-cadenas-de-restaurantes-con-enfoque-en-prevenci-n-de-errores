@@ -1,0 +1,74 @@
+strict digraph "dependency-cruiser output"{
+    rankdir="LR" splines="true" overlap="false" nodesep="0.16" ranksep="0.18" fontname="Helvetica-bold" fontsize="9" style="rounded,bold,filled" fillcolor="#ffffff" compound="true"
+    node [shape="box" style="rounded, filled" height="0.2" color="black" fillcolor="#ffffcc" fontcolor="black" fontname="Helvetica" fontsize="9"]
+    edge [arrowhead="normal" arrowsize="0.6" penwidth="2.0" color="#00000033" fontname="Helvetica" fontsize="9"]
+
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/dotenv" {label="dotenv" subgraph "cluster_node_modules/dotenv/dist" {label="dist" "node_modules/dotenv/dist/index.cjs" [label=<index.cjs> tooltip="index.cjs" URL="https://www.npmjs.com/package/dotenv" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/express" {label="express" "node_modules/express/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/express" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/mongoose" {label="mongoose" "node_modules/mongoose/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/mongoose" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/cierreService.js" [label=<cierreService.js> tooltip="cierreService.js" URL="src/application/cierreService.js" ] } }
+    "src/application/cierreService.js" -> "src/persistence/cierreRepo.js"
+    "src/application/cierreService.js" -> "src/persistence/comandaRepo.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/comandaService.js" [label=<comandaService.js> tooltip="comandaService.js" URL="src/application/comandaService.js" ] } }
+    "src/application/comandaService.js" -> "src/domain/comanda.js"
+    "src/application/comandaService.js" -> "src/persistence/comandaRepo.js"
+    "src/application/comandaService.js" -> "src/persistence/insumoRepo.js"
+    "src/application/comandaService.js" -> "src/persistence/mesaRepo.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/insumoService.js" [label=<insumoService.js> tooltip="insumoService.js" URL="src/application/insumoService.js" ] } }
+    "src/application/insumoService.js" -> "src/domain/insumo.js"
+    "src/application/insumoService.js" -> "src/persistence/insumoRepo.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/mesaService.js" [label=<mesaService.js> tooltip="mesaService.js" URL="src/application/mesaService.js" ] } }
+    "src/application/mesaService.js" -> "src/domain/mesa.js"
+    "src/application/mesaService.js" -> "src/persistence/mesaRepo.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/comanda.js" [label=<comanda.js> tooltip="comanda.js" URL="src/domain/comanda.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/insumo.js" [label=<insumo.js> tooltip="insumo.js" URL="src/domain/insumo.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/mesa.js" [label=<mesa.js> tooltip="mesa.js" URL="src/domain/mesa.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/cierreRepo.js" [label=<cierreRepo.js> tooltip="cierreRepo.js" URL="src/persistence/cierreRepo.js" ] } }
+    "src/persistence/cierreRepo.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/comandaRepo.js" [label=<comandaRepo.js> tooltip="comandaRepo.js" URL="src/persistence/comandaRepo.js" ] } }
+    "src/persistence/comandaRepo.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/db.js" [label=<db.js> tooltip="db.js" URL="src/persistence/db.js" ] } }
+    "src/persistence/db.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/insumoRepo.js" [label=<insumoRepo.js> tooltip="insumoRepo.js" URL="src/persistence/insumoRepo.js" ] } }
+    "src/persistence/insumoRepo.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/mesaRepo.js" [label=<mesaRepo.js> tooltip="mesaRepo.js" URL="src/persistence/mesaRepo.js" ] } }
+    "src/persistence/mesaRepo.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/Controllers" {label="Controllers" "src/presentation/Controllers/cierreController.js" [label=<cierreController.js> tooltip="cierreController.js" URL="src/presentation/Controllers/cierreController.js" ] } } }
+    "src/presentation/Controllers/cierreController.js" -> "src/application/cierreService.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/Controllers" {label="Controllers" "src/presentation/Controllers/comandaController.js" [label=<comandaController.js> tooltip="comandaController.js" URL="src/presentation/Controllers/comandaController.js" ] } } }
+    "src/presentation/Controllers/comandaController.js" -> "src/application/comandaService.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/Controllers" {label="Controllers" "src/presentation/Controllers/insumoController.js" [label=<insumoController.js> tooltip="insumoController.js" URL="src/presentation/Controllers/insumoController.js" ] } } }
+    "src/presentation/Controllers/insumoController.js" -> "src/application/insumoService.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/Controllers" {label="Controllers" "src/presentation/Controllers/mesaController.js" [label=<mesaController.js> tooltip="mesaController.js" URL="src/presentation/Controllers/mesaController.js" ] } } }
+    "src/presentation/Controllers/mesaController.js" -> "src/application/mesaService.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/Routes" {label="Routes" "src/presentation/Routes/cierreRoutes.js" [label=<cierreRoutes.js> tooltip="cierreRoutes.js" URL="src/presentation/Routes/cierreRoutes.js" ] } } }
+    "src/presentation/Routes/cierreRoutes.js" -> "src/presentation/Controllers/cierreController.js"
+    "src/presentation/Routes/cierreRoutes.js" -> "src/presentation/middlewares/validarId.js"
+    "src/presentation/Routes/cierreRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/Routes" {label="Routes" "src/presentation/Routes/comandaRoutes.js" [label=<comandaRoutes.js> tooltip="comandaRoutes.js" URL="src/presentation/Routes/comandaRoutes.js" ] } } }
+    "src/presentation/Routes/comandaRoutes.js" -> "src/presentation/Controllers/comandaController.js"
+    "src/presentation/Routes/comandaRoutes.js" -> "src/presentation/middlewares/validarId.js"
+    "src/presentation/Routes/comandaRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/Routes" {label="Routes" "src/presentation/Routes/insumoRoutes.js" [label=<insumoRoutes.js> tooltip="insumoRoutes.js" URL="src/presentation/Routes/insumoRoutes.js" ] } } }
+    "src/presentation/Routes/insumoRoutes.js" -> "src/presentation/Controllers/insumoController.js"
+    "src/presentation/Routes/insumoRoutes.js" -> "src/presentation/middlewares/validarId.js"
+    "src/presentation/Routes/insumoRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/Routes" {label="Routes" "src/presentation/Routes/mesaRoutes.js" [label=<mesaRoutes.js> tooltip="mesaRoutes.js" URL="src/presentation/Routes/mesaRoutes.js" ] } } }
+    "src/presentation/Routes/mesaRoutes.js" -> "src/presentation/Controllers/mesaController.js"
+    "src/presentation/Routes/mesaRoutes.js" -> "src/presentation/middlewares/validarId.js"
+    "src/presentation/Routes/mesaRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/app.js" [label=<app.js> tooltip="app.js" URL="src/presentation/app.js" ] } }
+    "src/presentation/app.js" -> "src/presentation/middlewares/manejarErrores.js"
+    "src/presentation/app.js" -> "src/presentation/Routes/cierreRoutes.js"
+    "src/presentation/app.js" -> "src/presentation/Routes/comandaRoutes.js"
+    "src/presentation/app.js" -> "src/presentation/Routes/insumoRoutes.js"
+    "src/presentation/app.js" -> "src/presentation/Routes/mesaRoutes.js"
+    "src/presentation/app.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/middlewares" {label="middlewares" "src/presentation/middlewares/manejarErrores.js" [label=<manejarErrores.js> tooltip="manejarErrores.js" URL="src/presentation/middlewares/manejarErrores.js" ] } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" subgraph "cluster_src/presentation/middlewares" {label="middlewares" "src/presentation/middlewares/validarId.js" [label=<validarId.js> tooltip="validarId.js" URL="src/presentation/middlewares/validarId.js" ] } } }
+    "src/presentation/middlewares/validarId.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" "src/server.js" [label=<server.js> tooltip="server.js" URL="src/server.js" ] }
+    "src/server.js" -> "src/persistence/db.js"
+    "src/server.js" -> "src/presentation/app.js"
+    "src/server.js" -> "node_modules/dotenv/dist/index.cjs" [penwidth="1.0"]
+}

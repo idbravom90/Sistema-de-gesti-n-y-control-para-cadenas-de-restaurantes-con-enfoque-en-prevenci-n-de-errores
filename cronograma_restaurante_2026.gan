@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Sistema de gestión y control para cadenas de restaurantes" company="Proyecto académico" webLink="" view-date="2026-10-28" view-index="0" gantt-divider-location="420" resource-divider-location="300" version="3.3.3300" locale="es_ES">
+  <description>Plan de trabajo orientado a prevenir errores de inventario, comandas y cierres de caja.</description>
+  <view zooming-state="default:3" id="gantt-chart">
+    <field id="tpd3" width="270" order="0"/>
+    <field id="tpd4" width="90" order="1"/>
+    <field id="tpd5" width="90" order="2"/>
+    <field id="tpd6" width="70" order="3"/>
+  </view>
+  <calendars base-id="0">
+    <day-types>
+      <day-type id="0" name="Día laborable" color="#ffffff"/>
+      <day-type id="1" name="Fin de semana" color="#d8e8f5"/>
+      <day-type id="2" name="Feriado" color="#f6d6d6"/>
+    </day-types>
+    <calendar id="1" name="Calendario del proyecto" default-week="1">
+      <default-week id="0"/> 
+      <default-week id="1"/> 
+      <default-week id="2"/> 
+      <default-week id="3"/> 
+      <default-week id="4"/> 
+      <default-week id="5"/> 
+      <default-week id="6"/> 
+    </calendar>
+  </calendars>
+  <tasks empty-milestones="true">
+    <task id="1" name="FASE 1: INICIO Y ANÁLISIS" color="#d6b36a" meeting="false" start="2026-10-28" duration="5" complete="0" expand="true">
+      <task id="2" name="Definir alcance y objetivos operativos" color="#4f9da6" meeting="false" start="2026-10-28" duration="2" complete="100"/>
+      <task id="3" name="Levantar requisitos y riesgos de error" color="#4f9da6" meeting="false" start="2026-10-30" duration="2" complete="100">
+        <depend id="2" type="2" difference="0" hardness="Strong"/>
+      </task>
+      <task id="4" name="HITO: alcance aprobado" color="#d052a5" meeting="false" start="2026-11-03" duration="0" complete="0" milestone="true">
+        <depend id="3" type="2" difference="0" hardness="Strong"/>
+      </task>
+    </task>
+    <task id="5" name="FASE 2: DISEÑO FUNCIONAL Y TÉCNICO" color="#79a96b" meeting="false" start="2026-11-04" duration="7" complete="0" expand="true">
+      <depend id="4" type="2" difference="0" hardness="Strong"/>
+      <task id="6" name="Modelar dominio: insumos, mesas y comandas" color="#4f9da6" meeting="false" start="2026-11-04" duration="3" complete="0"/>
+      <task id="7" name="Diseñar reglas de stock y estados de comanda" color="#4f9da6" meeting="false" start="2026-11-07" duration="2" complete="0">
+        <depend id="6" type="2" difference="0" hardness="Strong"/>
+      </task>
+      <task id="8" name="Definir API REST y arquitectura por capas" color="#4f9da6" meeting="false" start="2026-11-09" duration="2" complete="0">
+        <depend id="7" type="2" difference="0" hardness="Strong"/>
+      </task>
+      <task id="9" name="HITO: diseño validado" color="#d052a5" meeting="false" start="2026-11-11" duration="0" complete="0" milestone="true">
+        <depend id="8" type="2" difference="0" hardness="Strong"/>
+      </task>
+    </task>
+    <task id="10" name="FASE 3: CONSTRUCCIÓN E INTEGRACIÓN" color="#4285c5" meeting="false" start="2026-11-12" duration="19" complete="0" expand="true">
+      <depend id="9" type="2" difference="0" hardness="Strong"/>
+      <task id="11" name="Configurar proyecto, capas y persistencia" color="#4f9da6" meeting="false" start="2026-11-12" duration="3" complete="0"/>
+      <task id="12" name="Implementar inventario y alertas de stock" color="#4f9da6" meeting="false" start="2026-11-15" duration="4" complete="0">
+        <depend id="11" type="2" difference="0" hardness="Strong"/>
+      </task>
+      <task id="13" name="Implementar mesas y flujo de comandas" color="#4f9da6" meeting="false" start="2026-11-19" duration="5" complete="0">
+        <depend id="12" type="2" difference="0" hardness="Strong"/>
+      </task>
+      <task id="14" name="Agregar reserva de insumos y cierres diarios" color="#4f9da6" meeting="false" start="2026-11-24" duration="4" complete="0">
+        <depend id="13" type="2" difference="0" hardness="Strong"/>
+      </task>
+      <task id="15" name="Integrar rutas, controladores y manejo de errores" color="#4f9da6" meeting="false" start="2026-11-28" duration="3" complete="0">
+        <depend id="14" type="2" difference="0" hardness="Strong"/>
+      </task>
+      <task id="16" name="HITO: módulos integrados" color="#d052a5" meeting="false" start="2026-12-01" duration="0" complete="0" milestone="true">
+        <depend id="15" type="2" difference="0" hardness="Strong"/>
+      </task>
+    </task>
+    <task id="17" name="FASE 4: VALIDACIÓN Y ENTREGA" color="#9c6eaf" meeting="false" start="2026-12-02" duration="8" complete="0" expand="true">
+      <depend id="16" type="2" difference="0" hardness="Strong"/>
+      <task id="18" name="Ejecutar pruebas de flujos y casos de error" color="#4f9da6" meeting="false" start="2026-12-02" duration="3" complete="0"/>
+      <task id="19" name="Documentar API, arquitectura y guía de uso" color="#4f9da6" meeting="false" start="2026-12-05" duration="2" complete="0">
+        <depend id="18" type="2" difference="0" hardness="Strong"/>
+      </task>
+      <task id="20" name="Preparar demostración y correcciones finales" color="#4f9da6" meeting="false" start="2026-12-07" duration="2" complete="0">
+        <depend id="19" type="2" difference="0" hardness="Strong"/>
+      </task>
+      <task id="21" name="HITO: entrega del sistema" color="#d052a5" meeting="false" start="2026-12-10" duration="0" complete="0" milestone="true">
+        <depend id="20" type="2" difference="0" hardness="Strong"/>
+      </task>
+    </task>
+  </tasks>
+  <resources>
+    <resource id="0" name="Analista funcional" function="Default:0" contacts="" phone="" email=""/>
+    <resource id="1" name="Desarrollador backend" function="Default:0" contacts="" phone="" email=""/>
+    <resource id="2" name="Responsable de pruebas" function="Default:0" contacts="" phone="" email=""/>
+    <resource id="3" name="Líder del proyecto" function="Default:0" contacts="" phone="" email=""/>
+  </resources>
+  <allocations>
+    <allocation task-id="2" resource-id="0" function="Default:0" load="100.0"/>
+    <allocation task-id="3" resource-id="0" function="Default:0" load="100.0"/>
+    <allocation task-id="6" resource-id="0" function="Default:0" load="100.0"/>
+    <allocation task-id="7" resource-id="0" function="Default:0" load="100.0"/>
+    <allocation task-id="8" resource-id="3" function="Default:0" load="100.0"/>
+    <allocation task-id="11" resource-id="1" function="Default:0" load="100.0"/>
+    <allocation task-id="12" resource-id="1" function="Default:0" load="100.0"/>
+    <allocation task-id="13" resource-id="1" function="Default:0" load="100.0"/>
+    <allocation task-id="14" resource-id="1" function="Default:0" load="100.0"/>
+    <allocation task-id="15" resource-id="1" function="Default:0" load="100.0"/>
+    <allocation task-id="18" resource-id="2" function="Default:0" load="100.0"/>
+    <allocation task-id="19" resource-id="3" function="Default:0" load="100.0"/>
+    <allocation task-id="20" resource-id="2" function="Default:0" load="100.0"/>
+  </allocations>
+  <roles roleset-name="Default">
+    <role id="0" name="Default"/>
+  </roles>
+</project>

@@ -22,8 +22,12 @@ async function buscarPorId(id) {
   return await Cierre.findById(id);
 }
 
+async function buscarPorFecha(fecha) {
+  return await Cierre.findOne({ fecha });
+}
+
 async function actualizar(id, datos) {
   return await Cierre.findByIdAndUpdate(id, datos, { new: true, runValidators: true });
 }
 
-module.exports = { crear, buscarPorId, actualizar };
+module.exports = { crear, buscarPorId, buscarPorFecha, actualizar };

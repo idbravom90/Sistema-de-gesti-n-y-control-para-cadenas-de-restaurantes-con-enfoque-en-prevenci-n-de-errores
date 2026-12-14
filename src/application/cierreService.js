@@ -13,6 +13,10 @@ function fechaActual() {
 
 async function crearCierre(datos) {
   const fecha = datos.fecha || fechaActual();
+  const cierreExistente = await cierreRepo.buscarPorFecha(fecha);
+  if (cierreExistente) {
+    throw errorHttp(409, `Ya existe un cierre para la fecha ${fecha}`);
+  }
   const comandas = await comandaRepo.listar();
   const ventas = comandas.filter((comanda) => comanda.estado === 'pagada' && new Date(comanda.createdAt).toISOString().slice(0, 10) === fecha);
 

@@ -7,9 +7,11 @@
     "doc": "docs",
     "test": "tests"
   },
-"scripts": {
-    "start": "node src/presentation/server.js",
-    "test": "vitest run"
+  "scripts": {
+  "start": "node src/server.js",
+  "test": "vitest run",
+  "architecture:check": "depcruise --config .dependency-cruiser.cjs src",
+  "architecture:graph": "depcruise --config .dependency-cruiser.cjs --output-type dot src > docs/arquitectura.dot"
   },
   "repository": {
     "type": "git",
@@ -29,6 +31,7 @@
     "mongoose": "^9.13.2"
   },
   "devDependencies": {
+    "dependency-cruiser": "^18.9.1",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
   }
